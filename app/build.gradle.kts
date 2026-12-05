@@ -34,8 +34,8 @@ android {
         applicationId = "com.nabil.ahmed.waterfilter"
         minSdk = 28
         targetSdk = 37
-        versionCode = 7
-        versionName = "2.0"
+        versionCode = 8
+        versionName = "2.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         

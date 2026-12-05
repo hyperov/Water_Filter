@@ -169,7 +169,7 @@
     <string name="category_general">استفسار عام</string>
     <string name="feedback_details">تفاصيل الملاحظة</string>
     <string name="feedback_message_hint">اشرح ما حدث أو شاركنا اقتراحك بالتفصيل&#8230;</string>
-    <string name="sent_via_email_app">يُرسل عبر تطبيق البريد</string>
+    <string name="sent_via_email_app">يُرسل عبر تطبيق الايميل</string>
     <string name="include_diagnostics">تضمين معلومات الجهاز والتطبيق لمساعدتنا في الحل</string>
     <string name="diagnostics_title">تضمين معلومات الجهاز والتطبيق</string>
     <string name="diagnostics_subtitle">يساعدنا في تشخيص المشكلة بشكل أسرع</string>
