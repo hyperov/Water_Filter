@@ -46,6 +46,7 @@ import java.util.Locale
 
 @Composable
 fun NotificationsScreen(
+    onCheckForUpdates: () -> Unit = {},
     viewModel: NotificationsViewModel = hiltViewModel()
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -59,7 +60,8 @@ fun NotificationsScreen(
         onToggleVibration = { viewModel.toggleVibration(it) },
         onToggleQuietHours = { viewModel.toggleQuietHours(it) },
         onUpdateQuietHoursStart = { viewModel.updateQuietHoursStart(it) },
-        onUpdateQuietHoursEnd = { viewModel.updateQuietHoursEnd(it) }
+        onUpdateQuietHoursEnd = { viewModel.updateQuietHoursEnd(it) },
+        onCheckForUpdates = onCheckForUpdates
     )
 }
 
@@ -74,13 +76,21 @@ fun NotificationsContent(
     onToggleVibration: (Boolean) -> Unit,
     onToggleQuietHours: (Boolean) -> Unit,
     onUpdateQuietHoursStart: (String) -> Unit,
-    onUpdateQuietHoursEnd: (String) -> Unit
+    onUpdateQuietHoursEnd: (String) -> Unit,
+    onCheckForUpdates: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
 
     var showStartTimePicker by rememberSaveable { mutableStateOf(false) }
     var showEndTimePicker by rememberSaveable { mutableStateOf(false) }
+    var showContactUsDialog by rememberSaveable { mutableStateOf(false) }
+
+    if (showContactUsDialog) {
+        ContactUsDialog(
+            onDismiss = { showContactUsDialog = false }
+        )
+    }
 
     if (showStartTimePicker) {
         val timeState = rememberTimePickerState(
@@ -298,6 +308,29 @@ fun NotificationsContent(
                             }
                         }
                     }
+                }
+            }
+
+            // Support & Feedback Section
+            SectionHeader(title = stringResource(R.string.support_and_feedback))
+            SettingsCard {
+                Column {
+                    SettingsClickableItem(
+                        title = stringResource(R.string.check_for_updates),
+                        subtitle = stringResource(R.string.check_for_updates_desc),
+                        icon = Icons.Rounded.SystemUpdate,
+                        onClick = onCheckForUpdates
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    )
+                    SettingsClickableItem(
+                        title = stringResource(R.string.contact_us),
+                        subtitle = stringResource(R.string.contact_us_desc),
+                        icon = Icons.Rounded.Email,
+                        onClick = { showContactUsDialog = true }
+                    )
                 }
             }
         }

@@ -158,4 +158,30 @@
     <string name="select_filter">اختر الفلتر</string>
     <string name="select_candle">اختر الشمعة</string>
     <string name="record_button">تسجيل</string>
+    <string name="support_and_feedback">الدعم والتواصل</string>
+    <string name="contact_us">تواصل معنا</string>
+    <string name="contact_us_desc">أخبرنا بالأخطاء، المقترحات، أو أي استفسار</string>
+    <string name="feedback_dialog_title">أرسل ملاحظاتك</string>
+    <string name="feedback_dialog_subtitle">رأيك يساعدنا على تحسين التطبيق</string>
+    <string name="feedback_type">نوع الرسالة</string>
+    <string name="category_bug">بلاغ عن مشكلة</string>
+    <string name="category_feature">اقترح ميزة</string>
+    <string name="category_general">استفسار عام</string>
+    <string name="feedback_details">تفاصيل الملاحظة</string>
+    <string name="feedback_message_hint">اشرح ما حدث أو شاركنا اقتراحك بالتفصيل&#8230;</string>
+    <string name="sent_via_email_app">يُرسل عبر تطبيق البريد</string>
+    <string name="include_diagnostics">تضمين معلومات الجهاز والتطبيق لمساعدتنا في الحل</string>
+    <string name="diagnostics_title">تضمين معلومات الجهاز والتطبيق</string>
+    <string name="diagnostics_subtitle">يساعدنا في تشخيص المشكلة بشكل أسرع</string>
+    <string name="send_email">إرسال عبر البريد</string>
+    <string name="no_email_app_found">لم يتم العثور على تطبيق بريد إلكتروني على الجهاز</string>
+    <string name="support_email_address" translatable="false">a.ahmed.nabil90@gmail.com</string>
+    <string name="check_for_updates">التحقق من التحديثات</string>
+    <string name="check_for_updates_desc">التأكد من وجود أحدث إصدار من التطبيق</string>
+    <string name="update_available">يتوفر تحديث جديد للتطبيق</string>
+    <string name="update_downloaded">تم تنزيل التحديث بنجاح، انقر لإكمال التثبيت</string>
+    <string name="complete_update">إعادة التشغيل والتحديث</string>
+    <string name="no_update_available">أنت تستخدم أحدث إصدار من التطبيق بالفعل</string>
+    <string name="checking_for_updates">جاري التحقق من التحديثات&#8230;</string>
+    <string name="update_failed">تعذر التحقق من التحديثات في الوقت الحالي</string>
 </resources>

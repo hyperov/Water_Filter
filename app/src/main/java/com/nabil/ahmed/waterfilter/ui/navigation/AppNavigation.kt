@@ -38,7 +38,8 @@ import com.nabil.ahmed.waterfilter.ui.viewmodel.WaterFilterViewModel
 
 @Composable
 fun AppNavigation(
-    backStack: NavBackStack<Route>
+    backStack: NavBackStack<Route>,
+    onCheckForUpdates: () -> Unit = {}
 ) {
     // The stateful version of AppNavigation provides the ViewModels using hiltViewModel()
     // and passes down the necessary callbacks and screen content to the stateless version.
@@ -47,6 +48,7 @@ fun AppNavigation(
 
     AppNavigationContent(
         backStack = backStack,
+        onCheckForUpdates = onCheckForUpdates,
         onSetOnboardingCompleted = { notificationsViewModel.setOnboardingCompleted(it) },
         onSaveFilter = { name, type, candles -> viewModel.saveFilter(name, type, candles) },
         dashboardScreen = {
@@ -78,6 +80,7 @@ fun AppNavigation(
 @Composable
 fun AppNavigationContent(
     backStack: NavBackStack<Route>,
+    onCheckForUpdates: () -> Unit = {},
     onSetOnboardingCompleted: (Boolean) -> Unit,
     onSaveFilter: (String, FilterType, List<Candle>) -> Unit,
     dashboardScreen: @Composable () -> Unit,
@@ -85,7 +88,7 @@ fun AppNavigationContent(
 ) {
     val context = LocalContext.current
 
-    val myEntryProvider = remember(backStack) {
+    val myEntryProvider = remember(backStack, onCheckForUpdates) {
         entryProvider {
             entry<Route.Onboarding> {
                 OnboardingScreen(onStartClick = {
@@ -137,7 +140,7 @@ fun AppNavigationContent(
                 historyScreen()
             }
             entry<Route.Notifications> {
-                NotificationsScreen()
+                NotificationsScreen(onCheckForUpdates = onCheckForUpdates)
             }
         }
     }

@@ -124,6 +124,8 @@ dependencies {
     implementation(libs.logging.interceptor)
     implementation(libs.konfetti.compose)
     implementation(libs.play.services.ads)
+    implementation(libs.play.app.update)
+    implementation(libs.play.app.update.ktx)
     implementation(libs.material)
     implementation(libs.moshi.kotlin)
     implementation(libs.okhttp)
