@@ -176,6 +176,9 @@
     <string name="send_email">إرسال عبر البريد</string>
     <string name="no_email_app_found">لم يتم العثور على تطبيق بريد إلكتروني على الجهاز</string>
     <string name="support_email_address" translatable="false">a.ahmed.nabil90@gmail.com</string>
+    <string name="user_email_title">البريد الإلكتروني للرد</string>
+    <string name="user_email_hint">مثال: name@example.com</string>
+    <string name="invalid_email_error">يرجى إدخال بريد إلكتروني صحيح</string>
     <string name="check_for_updates">التحقق من التحديثات</string>
     <string name="check_for_updates_desc">التأكد من وجود أحدث إصدار من التطبيق</string>
     <string name="update_available">يتوفر تحديث جديد للتطبيق</string>

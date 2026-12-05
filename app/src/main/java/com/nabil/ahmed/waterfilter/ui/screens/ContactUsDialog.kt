@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
@@ -29,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -63,6 +66,12 @@ fun ContactUsDialogContent(
     val context = LocalContext.current
     var selectedCategory by remember { mutableStateOf(FeedbackCategory.GENERAL) }
     var userMessage by remember { mutableStateOf("") }
+    var userEmail by remember { mutableStateOf("") }
+
+    val isEmailValid = remember(userEmail) {
+        userEmail.isNotBlank() && Patterns.EMAIL_ADDRESS.matcher(userEmail.trim()).matches()
+    }
+    val isFormValid = userMessage.isNotBlank() && isEmailValid
 
     Surface(
         modifier = modifier
@@ -79,38 +88,38 @@ fun ContactUsDialogContent(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Header: Top row with Icon on Right and Close Button on Left (RTL)
+            Box(modifier = Modifier.fillMaxWidth()) {
+                // Right Blue Mail Icon Container (RTL)
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(Color(0xFF1E5AE6), RoundedCornerShape(12.dp))
+                        .align(Alignment.CenterStart),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Email,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
 
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    // Right Blue Mail Icon Container (RTL)
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .background(Color(0xFF1E5AE6), RoundedCornerShape(12.dp))
-                            .align(Alignment.CenterStart),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Email,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-
-                    // Left Close Button (RTL)
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier
-                            .size(36.dp)
-                            .align(Alignment.CenterEnd)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.cancel),
-                            tint = Color(0xFF64748B)
-                        )
-                    }
+                // Left Close Button (RTL)
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .size(36.dp)
+                        .align(Alignment.CenterEnd)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = stringResource(R.string.cancel),
+                        tint = Color(0xFF64748B)
+                    )
+                }
             }
+
             // Centered Title and Subtitle
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -181,7 +190,64 @@ fun ContactUsDialogContent(
                 }
             }
 
-            // Section 2: Feedback Message Details
+            // Section 2: User Email (Required & Validated)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = stringResource(R.string.user_email_title),
+                    style = TextStyle(
+                        fontFamily = Zain,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        color = Color(0xFF0F172A)
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = userEmail,
+                    onValueChange = { userEmail = it },
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.user_email_hint),
+                            style = TextStyle(
+                                fontFamily = Zain,
+                                fontSize = 14.sp,
+                                color = Color(0xFF94A3B8)
+                            )
+                        )
+                    },
+                    textStyle = TextStyle(
+                        fontFamily = Zain,
+                        fontSize = 15.sp,
+                        color = Color(0xFF0F172A)
+                    ),
+                    singleLine = true,
+                    isError = userEmail.isNotBlank() && !isEmailValid,
+                    supportingText = if (userEmail.isNotBlank() && !isEmailValid) {
+                        {
+                            Text(
+                                text = stringResource(R.string.invalid_email_error),
+                                style = TextStyle(
+                                    fontFamily = Zain,
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            )
+                        }
+                    } else null,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        focusedBorderColor = Color(0xFF1E5AE6),
+                        unfocusedBorderColor = Color(0xFFE2E8F0)
+                    )
+                )
+            }
+
+            // Section 3: Feedback Message Details
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = stringResource(R.string.feedback_details),
@@ -214,7 +280,7 @@ fun ContactUsDialogContent(
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(130.dp),
+                        .height(115.dp),
                     shape = RoundedCornerShape(18.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = Color.White,
@@ -248,19 +314,20 @@ fun ContactUsDialogContent(
                 }
             }
 
-            // Section 3: Action Buttons (Submit & Cancel)
+            // Section 4: Action Buttons (Submit & Cancel)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Button(
-                    enabled = userMessage.isNotBlank(),
+                    enabled = isFormValid,
                     onClick = {
                         sendFeedbackEmail(
                             context = context,
                             category = selectedCategory,
-                            userMessage = userMessage
+                            userMessage = userMessage,
+                            userEmail = userEmail
                         )
                         onDismiss()
                     },
@@ -367,6 +434,7 @@ fun sendFeedbackEmail(
     context: Context,
     category: FeedbackCategory,
     userMessage: String,
+    userEmail: String = "",
     includeDiagnostics: Boolean = true
 ) {
     val categoryTitle = when (category) {
@@ -380,6 +448,10 @@ fun sendFeedbackEmail(
     val bodyBuilder = StringBuilder()
     bodyBuilder.append(userMessage.trim())
     bodyBuilder.append("\n\n")
+
+    if (userEmail.isNotBlank()) {
+        bodyBuilder.append("• بريد التواصل للرد (Reply Email): ").append(userEmail.trim()).append("\n\n")
+    }
 
     if (includeDiagnostics) {
         bodyBuilder.append("----------------------------------\n")
